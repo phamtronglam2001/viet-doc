@@ -126,5 +126,9 @@ Thêm / sửa bài trong `www/js/course.js`.
 
 ## License / disclaimer
 
-**Provided as-is**, không bảo hành. Dùng cho mục đích học tập cá nhân / gia đình.  
-Tự chịu trách nhiệm khi fork hoặc triển khai công khai.
+**Home Education License (MIT-based, Non-Commercial)** — xem file [`LICENSE`](LICENSE).
+
+- Kiểu MIT (dùng / sửa / chia sẻ miễn phí) **nhưng**:
+  - **Chỉ** dùng dạy–học ở nhà / gia đình.
+  - **Không** thương mại hóa, **không** bán phần mềm hoặc bản phái sinh.
+- **Provided as-is**, không bảo hành. Tự chịu trách nhiệm khi fork hoặc triển khai.
