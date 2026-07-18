@@ -1,0 +1,10 @@
+node_modules/
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+android/
+ios/
+dist/
+.tools/
+www/js/config.js

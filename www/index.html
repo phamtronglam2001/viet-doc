@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#1e3a34" />
+  <meta name="description" content="Bảng khối chữ đánh vần tiếng Việt cho trẻ 4–6 tuổi." />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Đánh vần" />
+  <title>Đánh vần — Letter Blocks</title>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" href="icons/icon-192.png" type="image/png" />
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700;800&family=Mali:wght@400;600;700&family=Nunito:wght@700;800&family=Pangolin&family=Patrick+Hand&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/app.css" />
+</head>
+<body>
+  <div class="shell">
+    <!-- LEFT SIDEBAR -->
+    <aside class="sidebar sidebar-left" aria-label="Camera và phụ âm">
+      <button type="button" class="cam-main-btn" id="cam-btn" data-act="toggleCam">
+        <span class="cam-ico" aria-hidden="true">📷</span>
+        <span class="cam-label" id="cam-label">Bật camera tay</span>
+        <span class="cam-sub">Ngón trỏ = bấm · 1 lòng tay = khung · 2 lòng tay = kéo</span>
+      </button>
+
+      <div id="cam-wrap" class="cam-dock">
+        <video id="cam-video" playsinline></video>
+        <div id="cam-status">Đưa tay vào giữa khung</div>
+      </div>
+
+      <div class="side-nav">
+        <button type="button" class="btn-side primary" data-act="nextStep">▶ Bước tiếp</button>
+        <button type="button" class="btn-side" data-act="prevStep">◀ Lùi</button>
+        <button type="button" class="btn-side" data-act="reloadLesson">↺ Làm lại</button>
+        <button type="button" class="btn-side" data-act="setLessonMode" data-arg="free">Tự do</button>
+      </div>
+
+      <div class="side-block" data-card="pick">
+        <h3><span class="step-tag">1</span> Chọn phụ âm</h3>
+        <p class="tip">Bấm → lên bảng ngay</p>
+        <div id="bank-phuam" class="chip-row side-chips"></div>
+      </div>
+
+      <div class="side-block" data-card="paint">
+        <h3><span class="step-tag">2</span> Tô màu</h3>
+        <div class="btn-grid-3">
+          <button type="button" class="role-btn phuam hit-lg" data-act="paint" data-arg="phuam">Phụ âm</button>
+          <button type="button" class="role-btn van hit-lg" data-act="paint" data-arg="van">Vần</button>
+          <button type="button" class="role-btn thanh hit-lg" data-act="paint" data-arg="thanh">Thanh</button>
+        </div>
+      </div>
+
+      <div class="side-block" data-card="gom">
+        <h3><span class="step-tag">3</span> Gom</h3>
+        <button type="button" class="btn-side primary hit-lg" data-act="gom">Gom lại</button>
+        <div class="btn-grid-2">
+          <button type="button" class="btn-side hit-lg" data-act="tach">Tách</button>
+          <button type="button" class="btn-side hit-lg" data-act="deleteSelected">Xóa chọn</button>
+        </div>
+        <button type="button" class="btn-side hit-lg" data-act="clear" style="width:100%;margin-top:6px">Xóa cả bảng</button>
+      </div>
+    </aside>
+
+    <!-- MAIN -->
+    <main class="main">
+      <nav class="stage-path" id="stage-tabs" aria-label="4 bước học"></nav>
+
+      <div class="main-top simple">
+        <span class="badge" id="mode-badge">Bài học</span>
+        <span class="muted" id="step-meta"></span>
+        <p id="cue" class="cue inline-cue"></p>
+      </div>
+
+      <div id="board" class="board" aria-live="polite">
+        <div id="marquee-rect" class="marquee-rect" hidden></div>
+        <p class="board-empty" id="board-empty">Bấm bài / phụ âm / vần / chữ → lên bảng ngay</p>
+      </div>
+
+      <section class="tray" aria-label="Khay vần và bài">
+        <div class="tray-head">
+          <h2>Vần · bài · gõ chữ</h2>
+          <button type="button" class="tray-btn hit-lg" id="alpha-toggle-btn" data-act="toggleAlpha">+ Chữ cái</button>
+        </div>
+        <div class="text-put">
+          <input type="text" id="text-input" class="text-input hit-lg" placeholder="Gõ chữ / vần / câu… rồi Enter" autocomplete="off" spellcheck="false" />
+          <button type="button" class="tray-btn hit-lg" data-act="putText">Đưa lên bảng</button>
+        </div>
+        <div id="lesson-list" class="lesson-list"></div>
+        <div class="quick-bank">
+          <h3>Vần — bấm là lên bảng</h3>
+          <div id="bank-van" class="chip-row"></div>
+        </div>
+        <div id="alphabet-wrap">
+          <div id="alphabet" class="chip-row"></div>
+        </div>
+      </section>
+    </main>
+
+    <!-- RIGHT SIDEBAR -->
+    <aside class="sidebar sidebar-right" aria-label="Thanh và phụ huynh">
+      <div class="side-block" data-card="tone">
+        <h3><span class="step-tag">4</span> Thanh</h3>
+        <div class="btn-grid-3 tones">
+          <button type="button" class="tone-btn hit-lg" data-act="tone" data-arg="ngang">ngang</button>
+          <button type="button" class="tone-btn hit-lg" data-act="tone" data-arg="huyen">huyền</button>
+          <button type="button" class="tone-btn hit-lg" data-act="tone" data-arg="hoi">hỏi</button>
+          <button type="button" class="tone-btn hit-lg" data-act="tone" data-arg="nga">ngã</button>
+          <button type="button" class="tone-btn hit-lg" data-act="tone" data-arg="sac">sắc</button>
+          <button type="button" class="tone-btn hit-lg" data-act="tone" data-arg="nang">nặng</button>
+        </div>
+      </div>
+
+      <div class="side-block quiet">
+        <h3>Dạng chữ</h3>
+        <div class="btn-grid-3">
+          <button type="button" class="btn-side hit-lg" data-act="setCase" data-arg="lower" data-case="lower">a</button>
+          <button type="button" class="btn-side hit-lg" data-act="setCase" data-arg="upper" data-case="upper">A</button>
+          <button type="button" class="btn-side hit-lg" data-act="setCase" data-arg="camel" data-case="camel">Aa</button>
+        </div>
+        <label class="font-label" for="font-select">Font chữ</label>
+        <select id="font-select" class="font-select hit-lg" aria-label="Chọn font">
+          <optgroup label="In (có dấu Việt)">
+            <option value="bevietnam">Be Vietnam Pro</option>
+            <option value="nunito">Nunito (tròn)</option>
+          </optgroup>
+          <optgroup label="Viết tay (có dấu Việt)">
+            <option value="mali" selected>Mali — viết tay học sinh</option>
+            <option value="pangolin">Pangolin — viết tay mềm</option>
+          </optgroup>
+          <optgroup label="Máy (nếu đã cài)">
+            <option value="segoeprint">Segoe Print</option>
+            <option value="comic">Comic Sans MS</option>
+            <option value="patrick">Patrick Hand (thiếu vài dấu)</option>
+          </optgroup>
+        </select>
+      </div>
+
+      <div class="side-block quiet">
+        <h3>Phụ huynh</h3>
+        <div class="btn-grid-2">
+          <button type="button" class="btn-side hit-lg" data-act="toggleHint">Gợi ý</button>
+          <button type="button" class="btn-side hit-lg" data-act="fetchPhotos">Ảnh</button>
+        </div>
+        <button type="button" class="btn-side hit-lg" data-act="reloadPhotos" style="margin-top:6px;width:100%">Tải lại ảnh</button>
+        <div class="hint-panel" id="hint-panel">
+          <div id="hint-body"></div>
+          <div id="photo-grid"></div>
+          <p id="photo-status"></p>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <div id="hand-cursor" aria-hidden="true">
+    <svg viewBox="0 0 44 44" width="44" height="44">
+      <circle cx="22" cy="22" r="18" fill="none" stroke="rgba(255,255,255,0.35)" stroke-width="3" />
+      <circle id="dwell-ring" cx="22" cy="22" r="18" fill="none" stroke="#2a9d8f" stroke-width="4"
+        stroke-dasharray="113" stroke-dashoffset="113" stroke-linecap="round" transform="rotate(-90 22 22)" />
+      <circle cx="22" cy="22" r="6" fill="#2a9d8f" />
+    </svg>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js" crossorigin="anonymous"></script>
+  <script src="js/config.example.js"></script>
+  <script src="js/viet.js"></script>
+  <script src="js/course.js"></script>
+  <script src="js/photos.js"></script>
+  <script src="js/gestures.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", function () {
+        navigator.serviceWorker.register("./sw.js").catch(function (err) {
+          console.warn("SW register failed", err);
+        });
+      });
+    }
+  </script>
+</body>
+</html>
