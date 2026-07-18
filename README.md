@@ -47,7 +47,7 @@ Hoặc bất kỳ static server nào trỏ vào `www`.
 ### 3. Clone từ GitHub
 
 ```bash
-git clone https://github.com/<user>/viet-doc.git
+git clone https://github.com/phamtronglam2001/viet-doc.git
 cd viet-doc/www
 python -m http.server 8765
 ```
